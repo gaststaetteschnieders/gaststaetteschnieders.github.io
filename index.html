@@ -20,10 +20,7 @@ href="images/02_Beeldmerk_Kraanvogel_S_kleur.png">
 
 * { box-sizing: border-box; }
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 120px;
-}
+html { scroll-behavior: smooth; }
 
 body {
     margin: 0;
@@ -53,7 +50,7 @@ header {
 }
 
 .header-inner {
-    max-width: 1300px;
+    max-width: 1400px;
     margin: auto;
     display: flex;
     align-items: center;
@@ -82,36 +79,38 @@ nav a {
     font-size: 14px;
 }
 
-nav a:hover {
-    text-decoration: underline;
-}
+nav a:hover { text-decoration: underline; }
 
 .button {
     display: inline-block;
     background: var(--green);
     color: white;
-    padding: 13px 25px;
+    padding: 14px 28px;
     text-decoration: none;
     font-size: 14px;
     transition: opacity .2s;
 }
 
-.button:hover {
-    opacity: .8;
-}
+.button:hover { opacity: .85; }
 
 .hero {
-    background: var(--cream);
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 75px 25px 85px;
+    padding: 70px 25px;
+    color: white;
+    background:
+        linear-gradient(
+            rgba(0,0,0,.28),
+            rgba(0,0,0,.55)
+        ),
+        url('images/schnieders.webp')
+        center 55% / cover no-repeat;
 }
 
-.hero-logo {
-    width: 180px;
-    height: 150px;
-    object-fit: contain;
-    margin-bottom: 20px;
-}
+.hero-inner { max-width: 1000px; }
 
 .eyebrow {
     text-transform: uppercase;
@@ -120,14 +119,15 @@ nav a:hover {
 }
 
 .hero h1 {
-    font-size: clamp(38px, 6vw, 72px);
-    margin: 22px 0;
+    font-size: clamp(42px, 6vw, 78px);
+    margin: 20px 0;
+    text-shadow: 0 2px 12px rgba(0,0,0,.3);
 }
 
 .hero p {
     font-family: Georgia, serif;
-    font-size: 23px;
-    margin-bottom: 30px;
+    font-size: clamp(20px, 3vw, 28px);
+    margin-bottom: 35px;
 }
 
 .hero-actions {
@@ -137,33 +137,41 @@ nav a:hover {
     gap: 12px;
 }
 
-.outline {
-    background: transparent;
-    border: 1px solid var(--green);
+.button-light {
+    background: var(--cream);
     color: var(--green);
 }
 
+.button-outline {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+}
+
 .intro {
-    background: var(--green);
-    color: var(--cream);
-    padding: 65px 25px;
     text-align: center;
+    padding: 70px 25px;
 }
 
 .intro-inner {
-    max-width: 760px;
+    max-width: 780px;
     margin: auto;
+}
+
+.intro img {
+    width: 90px;
+    margin-bottom: 20px;
 }
 
 h2 {
-    font-size: clamp(30px, 4vw, 44px);
-    margin-top: 0;
+    font-size: clamp(30px, 4vw, 46px);
+    margin-top: 15px;
 }
 
 .section {
-    max-width: 1200px;
+    max-width: 1250px;
     margin: auto;
-    padding: 75px 25px;
+    padding: 65px 25px;
 }
 
 .section-title {
@@ -174,53 +182,98 @@ h2 {
 .rooms {
     display: grid;
     grid-template-columns:
-        repeat(auto-fit, minmax(260px, 1fr));
-    gap: 24px;
+        repeat(2, minmax(0, 1fr));
+    gap: 25px;
 }
 
 .room {
     background: var(--light);
-    border: 1px solid #dcd3c0;
+    border: 1px solid #ded5c4;
     overflow: hidden;
 }
 
-.room-image {
-    background: #e7e1d3;
-    height: 150px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.room-image img {
-    width: 65px;
-    height: 65px;
-    object-fit: contain;
-    opacity: .45;
+.room-photo {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
 }
 
 .room-content {
-    padding: 25px;
+    padding: 28px;
 }
 
 .room h3 {
-    font-size: 28px;
+    font-size: 30px;
     margin: 0 0 12px;
 }
 
 .room p {
     font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.room a {
+    color: var(--green);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.other-rooms {
+    display: grid;
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.other-room {
+    border: 1px solid #d5cbb7;
+    padding: 25px;
+    background: var(--light);
+}
+
+.other-room h3 {
+    margin-top: 0;
+    font-size: 26px;
+}
+
+.feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--green);
+    color: var(--cream);
+}
+
+.feature img {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    max-height: 560px;
+    object-fit: cover;
+}
+
+.feature-content {
+    padding: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.feature-content p {
+    max-width: 550px;
 }
 
 .events {
-    background: #e8e1d2;
     text-align: center;
-    padding: 65px 25px;
+    padding: 75px 25px;
+    background: #e8e1d2;
 }
 
 .contact {
     text-align: center;
-    max-width: 750px;
+    max-width: 800px;
     margin: auto;
     padding: 75px 25px;
 }
@@ -233,44 +286,44 @@ footer {
 }
 
 footer img {
-    width: 220px;
+    width: 240px;
     max-width: 100%;
 }
 
-footer p {
-    font-size: 13px;
-}
+footer p { font-size: 13px; }
 
 @media (max-width: 850px) {
+
     .header-inner {
         flex-direction: column;
         gap: 18px;
         padding: 20px 15px;
     }
 
-    .brand img {
-        width: 240px;
-    }
+    .brand img { width: 240px; }
 
-    nav {
-        gap: 15px;
-    }
+    nav { gap: 15px; }
 
-    nav a {
-        font-size: 13px;
-    }
+    nav a { font-size: 13px; }
 
     .hero {
-        padding: 45px 20px;
+        min-height: 470px;
+        padding: 50px 20px;
     }
 
-    .hero-logo {
-        width: 130px;
-        height: 110px;
+    .rooms, .other-rooms, .feature {
+        grid-template-columns: 1fr;
     }
 
-    .section {
-        padding: 45px 20px;
+    .room-photo { height: 240px; }
+
+    .section { padding: 45px 20px; }
+
+    .feature-content { padding: 35px 25px; }
+
+    .feature img {
+        min-height: 0;
+        height: 320px;
     }
 }
 </style>
@@ -306,50 +359,60 @@ footer p {
 <main>
 
 <section class="hero" id="start">
+    <div class="hero-inner">
 
-    <img class="hero-logo"
-    src="images/02_Beeldmerk_Kraanvogel_S_kleur.png"
-    alt="Schnieders Kranich">
+        <div class="eyebrow">
+            Willkommen in Georgsdorf
+        </div>
 
-    <div class="eyebrow">Willkommen in Georgsdorf</div>
+        <h1>Schnieders macht weiter.</h1>
 
-    <h1>Schnieders macht weiter.</h1>
+        <p>Feiern. Tagen. Zusammenkommen.</p>
 
-    <p>Feiern. Tagen. Zusammenkommen.</p>
+        <div class="hero-actions">
 
-    <div class="hero-actions">
-        <a class="button" href="#raeume">
-            Räumlichkeiten entdecken
-        </a>
+            <a class="button button-light"
+            href="#raeume">
+                Räumlichkeiten entdecken
+            </a>
 
-        <a class="button outline" href="#kontakt">
-            Termin anfragen
-        </a>
+            <a class="button button-outline"
+            href="#kontakt">
+                Termin anfragen
+            </a>
+
+        </div>
+
     </div>
-
 </section>
 
 <section class="intro">
     <div class="intro-inner">
 
+        <img
+        src="images/02_Beeldmerk_Kraanvogel_S_kleur.png"
+        alt="">
+
+        <div class="eyebrow">
+            Tradition trifft neue Möglichkeiten
+        </div>
+
         <h2>Ein Ort für Begegnungen.</h2>
 
         <p>
-            Ein vertrauter Ort mit Geschichte
-            und neuen Möglichkeiten.
+            Die Gaststätte Schnieders gehört zu Georgsdorf.
+            Ab Januar 2027 geht ihre Geschichte weiter.
         </p>
 
         <p>
-            Ab Januar 2027 bieten wir Ihnen
-            Räumlichkeiten für private Feiern,
-            Vereinsveranstaltungen, Schulungen
-            und gemeinsame Erlebnisse.
+            Wir bieten Ihnen Räumlichkeiten für private
+            Feiern, Vereinsveranstaltungen, Schulungen,
+            Tagungen und gemeinsame Erlebnisse.
         </p>
 
         <p>
-            Ob im kleinen Kreis oder in großer
-            Gesellschaft – wir bieten den passenden
-            Rahmen für Ihre Veranstaltung.
+            Individuell, unkompliziert und mit Raum
+            für Ihre eigenen Ideen.
         </p>
 
     </div>
@@ -358,88 +421,145 @@ footer p {
 <section class="section" id="raeume">
 
     <div class="section-title">
+
         <div class="eyebrow">Raum für Ihre Ideen</div>
+
         <h2>Unsere Räumlichkeiten</h2>
+
     </div>
 
     <div class="rooms">
 
         <article class="room">
-            <div class="room-image">
-                <img src="images/02_Beeldmerk_Kraanvogel_S_gruen.png"
-                alt="">
-            </div>
+
+            <img class="room-photo"
+            src="images/festsaal.webp"
+            alt="Großer Festsaal mit Theke und Tanzfläche"
+            loading="lazy">
+
             <div class="room-content">
+
                 <h3>Festsaal</h3>
+
                 <p>
-                    Für Familienfeiern, Vereinsfeste,
-                    Schulungen und größere Veranstaltungen.
+                    Viel Platz für Familienfeiern,
+                    Vereinsfeste, Schulungen, Tagungen
+                    und größere Veranstaltungen.
+                    Flexibel nutzbar für unterschiedliche
+                    Anlässe.
                 </p>
+
+                <a href="#kontakt">Festsaal anfragen</a>
+
             </div>
+
         </article>
 
         <article class="room">
-            <div class="room-image">
-                <img src="images/02_Beeldmerk_Kraanvogel_S_gruen.png"
-                alt="">
-            </div>
-            <div class="room-content">
-                <h3>Gaststube</h3>
-                <p>
-                    Ein gemütlicher Rahmen für kleinere
-                    Gesellschaften und private Treffen.
-                </p>
-            </div>
-        </article>
 
-        <article class="room">
-            <div class="room-image">
-                <img src="images/02_Beeldmerk_Kraanvogel_S_gruen.png"
-                alt="">
-            </div>
-            <div class="room-content">
-                <h3>Kegelbahn</h3>
-                <p>
-                    Gemeinsam aktiv sein und
-                    gesellige Stunden verbringen.
-                </p>
-            </div>
-        </article>
+            <img class="room-photo"
+            src="images/stuebchen.webp"
+            alt="Festlich gedeckte Tische im Stübchen"
+            loading="lazy">
 
-        <article class="room">
-            <div class="room-image">
-                <img src="images/02_Beeldmerk_Kraanvogel_S_gruen.png"
-                alt="">
-            </div>
             <div class="room-content">
-                <h3>Kellerbar</h3>
-                <p>
-                    Eine besondere Atmosphäre
-                    für gesellige Abende.
-                </p>
-            </div>
-        </article>
 
-        <article class="room">
-            <div class="room-image">
-                <img src="images/02_Beeldmerk_Kraanvogel_S_gruen.png"
-                alt="">
-            </div>
-            <div class="room-content">
-                <h3>Grillhütte</h3>
+                <h3>Stübchen</h3>
+
                 <p>
-                    Gemütliches Beisammensein
-                    in besonderem Ambiente.
+                    Ein persönlicher und gemütlicher
+                    Rahmen für kleinere Gesellschaften,
+                    Familienfeiern, Besprechungen
+                    und private Treffen.
                 </p>
+
+                <a href="#kontakt">Stübchen anfragen</a>
+
             </div>
+
         </article>
 
     </div>
+
+    <div class="other-rooms">
+
+        <article class="other-room">
+            <h3>Gaststube</h3>
+            <p>
+                Ein vertrauter Treffpunkt für
+                gesellige Stunden und kleinere
+                Veranstaltungen.
+            </p>
+        </article>
+
+        <article class="other-room">
+            <h3>Kegelbahn</h3>
+            <p>
+                Gemeinsam aktiv sein und
+                gesellige Stunden verbringen.
+            </p>
+        </article>
+
+        <article class="other-room">
+            <h3>Kellerbar</h3>
+            <p>
+                Eine besondere Atmosphäre
+                für gesellige Abende.
+            </p>
+        </article>
+
+        <article class="other-room">
+            <h3>Grillhütte</h3>
+            <p>
+                Gemütliches Beisammensein
+                in besonderem Ambiente.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+<section class="feature">
+
+    <img
+    src="images/festsaal-feier.webp"
+    alt="Festlich vorbereiteter Saal"
+    loading="lazy">
+
+    <div class="feature-content">
+
+        <div class="eyebrow">
+            Besondere Anlässe
+        </div>
+
+        <h2>Ihre Feier. Ihre Ideen.</h2>
+
+        <p>
+            Ob Geburtstag, Familienfest, Vereinstreffen
+            oder Firmenveranstaltung – gestalten Sie
+            Ihren besonderen Tag nach Ihren Vorstellungen.
+        </p>
+
+        <p>
+            Gerne besprechen wir mit Ihnen,
+            welche Möglichkeiten unsere Räumlichkeiten
+            für Ihre Veranstaltung bieten.
+        </p>
+
+        <a class="button button-light" href="#kontakt">
+            Unverbindlich anfragen
+        </a>
+
+    </div>
+
 </section>
 
 <section class="events" id="veranstaltungen">
 
-    <div class="eyebrow">Gemeinsam erleben</div>
+    <div class="eyebrow">
+        Gemeinsam erleben
+    </div>
 
     <h2>Veranstaltungen</h2>
 
@@ -452,7 +572,9 @@ footer p {
 
 <section class="contact" id="kontakt">
 
-    <div class="eyebrow">Wir freuen uns auf Sie</div>
+    <div class="eyebrow">
+        Wir freuen uns auf Sie
+    </div>
 
     <h2>Ihre Veranstaltung bei Schnieders</h2>
 
@@ -474,11 +596,11 @@ footer p {
 
     <img
     src="images/04_Horizontaal_logo_wit.png"
-    alt="Gaststätte Schnieders">
-
-    <p>Georgsdorf</p>
+    alt="Gaststätte Schnieders Georgsdorf">
 
     <p>Feiern. Tagen. Zusammenkommen.</p>
+
+    <p>Gaststätte Schnieders · Georgsdorf</p>
 
 </footer>
 
