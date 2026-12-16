@@ -2,15 +2,21 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
+
 <title>Gaststätte Schnieders – Georgsdorf</title>
+
+<meta name="description"
+content="Gaststätte Schnieders in Georgsdorf. Räumlichkeiten für private Feiern, Vereinsveranstaltungen, Tagungen und Schulungen.">
 
 <link rel="icon" type="image/png"
 href="images/02_Beeldmerk_Kraanvogel_S_kleur.png">
 
 <style>
+
 :root {
     --green: #104c2d;
     --cream: #f5f0e5;
@@ -18,22 +24,32 @@ href="images/02_Beeldmerk_Kraanvogel_S_kleur.png">
     --light: #fffdf8;
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+    scroll-behavior: smooth;
+}
 
 body {
     margin: 0;
+    width: 100%;
     background: var(--cream);
     color: var(--green);
     font-family: Arial, sans-serif;
     line-height: 1.7;
 }
 
+img {
+    max-width: 100%;
+}
+
 h1, h2, h3 {
     font-family: Georgia, serif;
     font-weight: normal;
     line-height: 1.2;
+    overflow-wrap: break-word;
 }
 
 .notice {
@@ -59,9 +75,12 @@ header {
     gap: 30px;
 }
 
+.brand {
+    min-width: 0;
+}
+
 .brand img {
     width: 290px;
-    max-width: 100%;
     display: block;
 }
 
@@ -79,7 +98,9 @@ nav a {
     font-size: 14px;
 }
 
-nav a:hover { text-decoration: underline; }
+nav a:hover {
+    text-decoration: underline;
+}
 
 .button {
     display: inline-block;
@@ -88,10 +109,18 @@ nav a:hover { text-decoration: underline; }
     padding: 14px 28px;
     text-decoration: none;
     font-size: 14px;
+    text-align: center;
     transition: opacity .2s;
 }
 
-.button:hover { opacity: .85; }
+.button:hover {
+    opacity: .85;
+}
+
+a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 4px;
+}
 
 .hero {
     min-height: 580px;
@@ -103,14 +132,17 @@ nav a:hover { text-decoration: underline; }
     color: white;
     background:
         linear-gradient(
-            rgba(0,0,0,.28),
+            rgba(0,0,0,.32),
             rgba(0,0,0,.55)
         ),
         url('images/schnieders.webp')
         center 55% / cover no-repeat;
 }
 
-.hero-inner { max-width: 1000px; }
+.hero-inner {
+    max-width: 1000px;
+    min-width: 0;
+}
 
 .eyebrow {
     text-transform: uppercase;
@@ -190,6 +222,7 @@ h2 {
     background: var(--light);
     border: 1px solid #ded5c4;
     overflow: hidden;
+    min-width: 0;
 }
 
 .room-photo {
@@ -231,6 +264,7 @@ h2 {
     border: 1px solid #d5cbb7;
     padding: 25px;
     background: var(--light);
+    min-width: 0;
 }
 
 .other-room h3 {
@@ -238,9 +272,16 @@ h2 {
     font-size: 26px;
 }
 
+.other-room a {
+    color: var(--green);
+    font-weight: bold;
+    font-size: 14px;
+}
+
 .feature {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr);
     background: var(--green);
     color: var(--cream);
 }
@@ -251,6 +292,7 @@ h2 {
     min-height: 420px;
     max-height: 560px;
     object-fit: cover;
+    display: block;
 }
 
 .feature-content {
@@ -259,6 +301,7 @@ h2 {
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
+    min-width: 0;
 }
 
 .feature-content p {
@@ -269,6 +312,23 @@ h2 {
     text-align: center;
     padding: 75px 25px;
     background: #e8e1d2;
+}
+
+.booking {
+    text-align: center;
+    padding: 80px 25px;
+    background: var(--green);
+    color: var(--cream);
+}
+
+.booking-inner {
+    max-width: 800px;
+    margin: auto;
+}
+
+.booking-note {
+    font-size: 13px;
+    opacity: .85;
 }
 
 .contact {
@@ -287,10 +347,11 @@ footer {
 
 footer img {
     width: 240px;
-    max-width: 100%;
 }
 
-footer p { font-size: 13px; }
+footer p {
+    font-size: 13px;
+}
 
 @media (max-width: 850px) {
 
@@ -300,32 +361,80 @@ footer p { font-size: 13px; }
         padding: 20px 15px;
     }
 
-    .brand img { width: 240px; }
+    .brand img {
+        width: 240px;
+    }
 
-    nav { gap: 15px; }
+    nav {
+        gap: 15px;
+    }
 
-    nav a { font-size: 13px; }
+    nav a {
+        font-size: 13px;
+    }
 
     .hero {
         min-height: 470px;
         padding: 50px 20px;
     }
 
-    .rooms, .other-rooms, .feature {
-        grid-template-columns: 1fr;
+    .rooms,
+    .other-rooms,
+    .feature {
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .room-photo { height: 240px; }
+    .room-photo {
+        height: 240px;
+    }
 
-    .section { padding: 45px 20px; }
+    .section {
+        padding: 45px 20px;
+    }
 
-    .feature-content { padding: 35px 25px; }
+    .feature-content {
+        padding: 35px 25px;
+    }
 
     .feature img {
         min-height: 0;
         height: 320px;
     }
+
+    .intro,
+    .booking,
+    .contact,
+    .events {
+        padding: 50px 20px;
+    }
 }
+
+@media (max-width: 480px) {
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .eyebrow {
+        letter-spacing: 2px;
+    }
+
+    .room-content {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
 </style>
 </head>
 
@@ -344,13 +453,26 @@ footer p { font-size: 13px; }
             alt="Gaststätte Schnieders Georgsdorf">
         </a>
 
-        <nav>
+        <nav aria-label="Hauptnavigation">
+
             <a href="#start">Startseite</a>
+
             <a href="#raeume">Räumlichkeiten</a>
-            <a href="#veranstaltungen">Veranstaltungen</a>
+
+            <a href="#veranstaltungen">
+                Veranstaltungen
+            </a>
+
             <a href="#kontakt">Kontakt</a>
-            <a class="button" style="color:white"
-            href="#kontakt">Termin anfragen</a>
+
+            <a class="button booking-link"
+            style="color:white"
+            href="https://script.google.com/macros/s/AKfycbzm3TNsp4eyirLTB5MaTxD8Uc30OHJdMEoG_EBALdylFz-hWhmu1dTt4tYWRDtOX3IP/exec"
+            target="_blank"
+            rel="noopener noreferrer">
+                Termin anfragen
+            </a>
+
         </nav>
 
     </div>
@@ -358,7 +480,10 @@ footer p { font-size: 13px; }
 
 <main>
 
+<!-- STARTSEITE -->
+
 <section class="hero" id="start">
+
     <div class="hero-inner">
 
         <div class="eyebrow">
@@ -376,17 +501,21 @@ footer p { font-size: 13px; }
                 Räumlichkeiten entdecken
             </a>
 
-            <a class="button button-outline"
-            href="#kontakt">
+            <a class="button button-outline booking-link"
+            href="#buchung">
                 Termin anfragen
             </a>
 
         </div>
 
     </div>
+
 </section>
 
+<!-- WILLKOMMEN -->
+
 <section class="intro">
+
     <div class="intro-inner">
 
         <img
@@ -416,13 +545,18 @@ footer p { font-size: 13px; }
         </p>
 
     </div>
+
 </section>
+
+<!-- RÄUMLICHKEITEN -->
 
 <section class="section" id="raeume">
 
     <div class="section-title">
 
-        <div class="eyebrow">Raum für Ihre Ideen</div>
+        <div class="eyebrow">
+            Raum für Ihre Ideen
+        </div>
 
         <h2>Unsere Räumlichkeiten</h2>
 
@@ -449,7 +583,9 @@ footer p { font-size: 13px; }
                     Anlässe.
                 </p>
 
-                <a href="#kontakt">Festsaal anfragen</a>
+                <a class="booking-link" href="#buchung">
+                    Festsaal anfragen &rarr;
+                </a>
 
             </div>
 
@@ -473,7 +609,9 @@ footer p { font-size: 13px; }
                     und private Treffen.
                 </p>
 
-                <a href="#kontakt">Stübchen anfragen</a>
+                <a class="booking-link" href="#buchung">
+                    Stübchen anfragen &rarr;
+                </a>
 
             </div>
 
@@ -484,41 +622,71 @@ footer p { font-size: 13px; }
     <div class="other-rooms">
 
         <article class="other-room">
+
             <h3>Gaststube</h3>
+
             <p>
                 Ein vertrauter Treffpunkt für
                 gesellige Stunden und kleinere
                 Veranstaltungen.
             </p>
+
+            <a class="booking-link" href="#buchung">
+                Gaststube anfragen &rarr;
+            </a>
+
         </article>
 
         <article class="other-room">
+
             <h3>Kegelbahn</h3>
+
             <p>
                 Gemeinsam aktiv sein und
                 gesellige Stunden verbringen.
             </p>
+
+            <a class="booking-link" href="#buchung">
+                Kegelbahn anfragen &rarr;
+            </a>
+
         </article>
 
         <article class="other-room">
+
             <h3>Kellerbar</h3>
+
             <p>
                 Eine besondere Atmosphäre
                 für gesellige Abende.
             </p>
+
+            <a class="booking-link" href="#buchung">
+                Kellerbar anfragen &rarr;
+            </a>
+
         </article>
 
         <article class="other-room">
+
             <h3>Grillhütte</h3>
+
             <p>
                 Gemütliches Beisammensein
                 in besonderem Ambiente.
             </p>
+
+            <a class="booking-link" href="#buchung">
+                Grillhütte anfragen &rarr;
+            </a>
+
         </article>
 
     </div>
 
 </section>
+
+<!-- PRIVATE FEIERN -->
 
 <section class="feature">
 
@@ -547,13 +715,16 @@ footer p { font-size: 13px; }
             für Ihre Veranstaltung bieten.
         </p>
 
-        <a class="button button-light" href="#kontakt">
+        <a class="button button-light booking-link"
+        href="#buchung">
             Unverbindlich anfragen
         </a>
 
     </div>
 
 </section>
+
+<!-- VERANSTALTUNGEN -->
 
 <section class="events" id="veranstaltungen">
 
@@ -570,27 +741,72 @@ footer p { font-size: 13px; }
 
 </section>
 
+<!-- BUCHUNGSSYSTEM -->
+
+<section class="booking" id="buchung">
+
+    <div class="booking-inner">
+
+        <div class="eyebrow">
+            Raum für Ihre Veranstaltung
+        </div>
+
+        <h2>Jetzt Wunschtermin anfragen.</h2>
+
+        <p>
+            Wählen Sie Ihre gewünschte Räumlichkeit
+            und senden Sie uns Ihre Buchungsanfrage
+            bequem über unser Online-Formular.
+        </p>
+
+        <a class="button button-light booking-link"
+        href="#buchung">
+            Verfügbarkeit &amp; Buchungsanfrage
+        </a>
+
+        <p class="booking-note">
+            Das Buchungsformular öffnet sich
+            in einem neuen Fenster oder Tab.
+        </p>
+
+        <p class="booking-note">
+            Ihre Anfrage ist unverbindlich.
+            Eine Buchung kommt erst durch unsere
+            ausdrückliche Bestätigung zustande.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- KONTAKT -->
+
 <section class="contact" id="kontakt">
 
     <div class="eyebrow">
         Wir freuen uns auf Sie
     </div>
 
-    <h2>Ihre Veranstaltung bei Schnieders</h2>
+    <h2>Kontakt</h2>
 
     <p>
-        Sie suchen einen passenden Ort für Ihre Feier,
-        Ihre Schulung oder Ihr nächstes Vereinstreffen?
+        Sie haben Fragen zu unseren Räumlichkeiten
+        oder planen eine besondere Veranstaltung?
     </p>
 
     <p>
-        Unser Online-Buchungssystem steht Ihnen
-        demnächst zur Verfügung.
+        Wir freuen uns auf Ihre Anfrage.
     </p>
+
+    <a class="button booking-link" href="#buchung">
+        Kontakt- und Buchungsanfrage
+    </a>
 
 </section>
 
 </main>
+
+<!-- FUSSZEILE -->
 
 <footer>
 
@@ -603,6 +819,24 @@ footer p { font-size: 13px; }
     <p>Gaststätte Schnieders · Georgsdorf</p>
 
 </footer>
+
+<!-- ZENTRALE VERKNÜPFUNG BUCHUNGSSYSTEM -->
+
+<script>
+
+const bookingURL =
+"https://script.google.com/macros/s/AKfycbzm3TNsp4eyirLTB5MaTxD8Uc30OHJdMEoG_EBALdylFz-hWhmu1dTt4tYWRDtOX3IP/exec";
+
+document.querySelectorAll(".booking-link")
+.forEach(function(link) {
+
+    link.href = bookingURL;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+});
+
+</script>
 
 </body>
 </html>
